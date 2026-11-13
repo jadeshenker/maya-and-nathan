@@ -87,21 +87,35 @@ export default function Desktop() {
       </header>
 
       {/* desktop picture — sits behind everything, centered */}
-      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[244px] flex flex-col items-center justify-center gap-3 sm:bottom-6 sm:top-11">
-        <div className="sketch-border relative aspect-[4/5] h-[calc(100svh-370px)] max-h-[600px] max-w-[88vw] -rotate-1 overflow-hidden border-2 border-ink shadow-[5px_6px_0_0_var(--color-ink)] sm:h-[min(68svh,600px)]">
+      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[236px] flex flex-col items-center justify-center sm:bottom-6 sm:top-11">
+        {/* names on a gentle arc (the menu bar already carries the h1) */}
+        <svg
+          viewBox="0 0 600 150"
+          aria-hidden="true"
+          className="w-[min(80vw,480px)] overflow-visible"
+        >
+          <path id="name-arc" d="M 40 135 Q 300 45 560 135" fill="none" />
+          <text className="font-script fill-ink" fontSize="66" textAnchor="middle">
+            <textPath href="#name-arc" startOffset="50%">
+              Maya &amp; Nathan
+            </textPath>
+          </text>
+        </svg>
+
+        <div className="relative mt-4 aspect-[4/5] w-[min(72vw,calc((100svh-430px)*0.8))] sm:mt-6 sm:w-[min(40vw,40svh,460px)]">
           <Image
             src={photo}
             alt="Maya and Nathan smiling at each other through an oval garden trellis"
             fill
             preload
             placeholder="blur"
-            sizes="(min-width: 640px) 480px, 88vw"
+            sizes="(min-width: 640px) 460px, 72vw"
             className="object-cover"
           />
         </div>
-        <figcaption className="font-script text-center leading-tight">
-          <span className="block text-3xl sm:text-4xl">Maya &amp; Nathan</span>
-          <span className="block text-2xl sm:text-3xl">are getting married</span>
+
+        <figcaption className="font-script mt-4 text-center text-3xl sm:mt-6 sm:text-4xl rotate-1">
+          are getting married
         </figcaption>
       </figure>
 
