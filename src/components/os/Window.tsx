@@ -69,7 +69,7 @@ export default function Window({
       aria-labelledby={`${id}-title`}
       onPointerDown={onFocus}
       style={{ zIndex: z, width, ...(pos && { left: pos.x, top: pos.y }) }}
-      className={`sketch-border-soft absolute flex flex-col overflow-hidden border-2 border-ink bg-petal shadow-[5px_6px_0_0_var(--color-ink)] ${
+      className={`sketch-border-soft absolute flex flex-col overflow-hidden border-2 border-ink bg-paper shadow-[5px_6px_0_0_var(--color-ink)] ${
         pos
           ? "max-h-[calc(100svh-64px)]"
           : // centered; on phones, sit below the icon grid so icons stay tappable
@@ -88,7 +88,7 @@ export default function Window({
           type="button"
           onClick={onClose}
           aria-label={`Close ${title}`}
-          className="sketch-border grid size-6 shrink-0 place-items-center border-[1.5px] border-ink bg-petal hover:bg-blue hover:text-white"
+          className="sketch-border grid size-6 shrink-0 place-items-center border-[1.5px] border-ink bg-paper hover:bg-blue hover:text-white"
         >
           <CloseScribble className="size-3.5" />
         </button>

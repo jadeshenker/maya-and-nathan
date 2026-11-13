@@ -1,14 +1,11 @@
 // The "apps" on the desktop: icon, window title, and what's inside.
 // Anything marked TODO is placeholder copy until Maya + Nathan send details.
-import Image from "next/image";
 import type { ComponentType, ReactNode, SVGProps } from "react";
-import photo from "../../../public/maya-nathan.jpg";
 import {
   CalendarIcon,
   CarIcon,
   EnvelopeIcon,
   HouseIcon,
-  PhotoIcon,
   QuestionIcon,
 } from "./icons";
 
@@ -28,31 +25,6 @@ function Placeholder({ children }: { children: ReactNode }) {
 }
 
 export const apps: App[] = [
-  {
-    id: "us",
-    label: "us.jpg",
-    title: "us.jpg",
-    Icon: PhotoIcon,
-    width: "min(92vw, 400px)",
-    spot: [0.5, 0.5],
-    body: (
-      <div className="flex flex-col items-center gap-4 text-center">
-        <div className="sketch-border relative aspect-[4/5] w-full overflow-hidden border-2 border-ink">
-          <Image
-            src={photo}
-            alt="Maya and Nathan smiling at each other through an oval garden trellis"
-            fill
-            preload
-            placeholder="blur"
-            sizes="400px"
-            className="object-cover"
-          />
-        </div>
-        <p className="font-script text-3xl">Maya &amp; Nathan</p>
-        <p className="font-script -mt-3 text-2xl">are getting married</p>
-      </div>
-    ),
-  },
   {
     id: "day",
     label: "the day",

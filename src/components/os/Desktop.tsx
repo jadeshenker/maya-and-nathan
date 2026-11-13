@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import photo from "../../../public/maya-nathan.jpg";
 import { apps } from "./apps";
 import Window, { type Point } from "./Window";
 
@@ -13,8 +15,7 @@ function daysToGo() {
 }
 
 export default function Desktop() {
-  // the photo window is open when you arrive
-  const [open, setOpen] = useState<OpenWindow[]>([{ id: "us", pos: null, z: 1 }]);
+  const [open, setOpen] = useState<OpenWindow[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
 
   // only computed in the browser so the static page doesn't bake in a stale number
@@ -39,7 +40,7 @@ export default function Desktop() {
     const app = apps.find((a) => a.id === id)!;
     let pos: Point | null = null;
     // on bigger screens, scatter windows around; on phones, center them
-    if (window.innerWidth >= 640 && id !== "us") {
+    if (window.innerWidth >= 640) {
       const nudge = (open.length % 4) * 18;
       pos = {
         x: Math.round(window.innerWidth * app.spot[0]) + nudge,
@@ -74,7 +75,7 @@ export default function Desktop() {
   return (
     <div className="relative h-svh overflow-hidden">
       {/* menu bar */}
-      <header className="relative z-[1000] flex h-11 items-center justify-between gap-4 border-b-2 border-ink bg-petal px-4 sm:px-6">
+      <header className="relative z-[1000] flex h-11 items-center justify-between gap-4 border-b-2 border-ink bg-paper px-4 sm:px-6">
         <h1 className="font-script truncate text-xl sm:text-2xl">Maya &amp; Nathan</h1>
         <p className="font-nav flex items-center gap-3 whitespace-nowrap text-base sm:text-lg">
           {days !== null && (
@@ -84,6 +85,25 @@ export default function Desktop() {
           <span>Sat, Sept 18, 2027</span>
         </p>
       </header>
+
+      {/* desktop picture — sits behind everything, centered */}
+      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[244px] flex flex-col items-center justify-center gap-3 sm:bottom-6 sm:top-11">
+        <div className="sketch-border relative aspect-[4/5] h-[calc(100svh-370px)] max-h-[600px] max-w-[88vw] -rotate-1 overflow-hidden border-2 border-ink shadow-[5px_6px_0_0_var(--color-ink)] sm:h-[min(68svh,600px)]">
+          <Image
+            src={photo}
+            alt="Maya and Nathan smiling at each other through an oval garden trellis"
+            fill
+            preload
+            placeholder="blur"
+            sizes="(min-width: 640px) 480px, 88vw"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="font-script text-center leading-tight">
+          <span className="block text-3xl sm:text-4xl">Maya &amp; Nathan</span>
+          <span className="block text-2xl sm:text-3xl">are getting married</span>
+        </figcaption>
+      </figure>
 
       {/* desktop icons */}
       <nav
