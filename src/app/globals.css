@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Palette (Dry Sage is the main background) */
+  --color-sage: #c2c78b; /* Dry Sage */
+  --color-teal: #36827f; /* Teal */
+  --color-petal: #ffd5ff; /* Petal Frost */
+  --color-rose: #cea0ae; /* Old Rose */
+  --color-ink: #2e0219; /* Midnight Violet */
+  --color-blue: #256eff; /* Digital Blue */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Fonts */
+  --font-script: var(--font-la-belle-aurore);
+  --font-hand: var(--font-caveat);
+  --font-nav: var(--font-gaegu);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sage);
+  color: var(--color-ink);
+  font-family: var(--font-caveat), cursive;
+}
+
+/* Faint paper grain over everything so flat colors feel like card stock. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.01 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Wobbly, hand-drawn-looking border radius. */
+.sketch-border {
+  border-radius: 255px 18px 225px 15px / 15px 225px 18px 255px;
 }
