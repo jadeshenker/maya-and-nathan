@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { CloseScribble } from "./icons";
 
 export type Point = { x: number; y: number };
@@ -19,7 +19,20 @@ type Props = {
   children: ReactNode;
 };
 
-const MENU_BAR = 44;
+const MENU_BAR = 48;
+const GAP = 8; // breathing room from the screen edges
+const SHADOW = 6; // the offset drop shadow sticks out right + bottom
+
+/** Top-left position that keeps a w×h window entirely inside the viewport. */
+function clampToViewport(x: number, y: number, w: number, h: number): Point {
+  const maxX = window.innerWidth - w - SHADOW - GAP;
+  const maxY = window.innerHeight - h - SHADOW - GAP;
+  return {
+    // if the window is wider/taller than the screen, pin it to the top-left
+    x: Math.round(Math.max(GAP, Math.min(x, maxX))),
+    y: Math.round(Math.max(MENU_BAR + GAP, Math.min(y, maxY))),
+  };
+}
 
 export default function Window({
   id,
@@ -45,18 +58,27 @@ export default function Window({
 
   function moveDrag(e: React.PointerEvent) {
     if (!drag.current) return;
-    const w = ref.current!.offsetWidth;
-    // keep at least part of the window grabbable on screen
-    const x = Math.min(
-      Math.max(e.clientX - drag.current.dx, 60 - w),
-      window.innerWidth - 60,
-    );
-    const y = Math.min(
-      Math.max(e.clientY - drag.current.dy, MENU_BAR),
-      window.innerHeight - 48,
-    );
-    onMove({ x, y });
+    const { offsetWidth: w, offsetHeight: h } = ref.current!;
+    onMove(clampToViewport(e.clientX - drag.current.dx, e.clientY - drag.current.dy, w, h));
   }
+
+  // Keep the window fully on screen when it opens, after it changes size,
+  // and whenever the browser window is resized smaller.
+  useLayoutEffect(() => {
+    if (!pos) return; // centered windows are kept in view by CSS
+    function fit() {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const next = clampToViewport(r.left, r.top, r.width, r.height);
+      if (Math.abs(next.x - r.left) > 0.5 || Math.abs(next.y - r.top) > 0.5) {
+        onMove(next);
+      }
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [pos, onMove]);
 
   function endDrag() {
     drag.current = null;
@@ -73,7 +95,7 @@ export default function Window({
         pos
           ? "max-h-[calc(100svh-64px)]"
           : // centered; on phones, sit below the icon grid so icons stay tappable
-            "left-1/2 top-[244px] max-h-[calc(100svh-256px)] -translate-x-1/2 sm:top-1/2 sm:max-h-[calc(100svh-64px)] sm:-translate-y-1/2"
+            "left-1/2 top-[248px] max-h-[calc(100svh-260px)] -translate-x-1/2 sm:top-1/2 sm:max-h-[calc(100svh-64px)] sm:-translate-y-1/2"
       }`}
     >
       {/* title bar — drag handle */}

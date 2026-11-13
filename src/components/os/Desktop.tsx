@@ -75,8 +75,8 @@ export default function Desktop() {
   return (
     <div className="relative h-svh overflow-hidden">
       {/* menu bar */}
-      <header className="relative z-[1000] flex h-11 items-center justify-between gap-4 border-b-2 border-ink bg-paper px-4 sm:px-6">
-        <h1 className="font-script truncate text-xl sm:text-2xl">Maya &amp; Nathan</h1>
+      <header className="relative z-[1000] flex h-12 items-center justify-between gap-4 border-b-2 border-ink bg-paper px-4 sm:px-6">
+        <h1 className="font-script whitespace-nowrap text-lg leading-none sm:text-xl">Maya &amp; Nathan</h1>
         <p className="font-nav flex items-center gap-3 whitespace-nowrap text-base sm:text-lg">
           {days !== null && (
             <span className="hidden sm:inline">{days} days to go</span>
@@ -87,7 +87,7 @@ export default function Desktop() {
       </header>
 
       {/* desktop picture — sits behind everything, centered */}
-      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[236px] flex flex-col items-center justify-center sm:bottom-6 sm:top-11">
+      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[240px] flex flex-col items-center justify-center sm:bottom-6 sm:top-12">
         {/* names on a gentle arc (the menu bar already carries the h1) */}
         <svg
           viewBox="0 0 600 150"
