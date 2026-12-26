@@ -48,14 +48,15 @@ export default function Dock({ current }: { current: AppId }) {
         ref={ref}
         className="overflow-x-auto overscroll-x-contain fade-edges [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {/* w-max + mx-auto: centered when it fits, scrollable from the first icon when it doesn't */}
+        {/* w-max + mx-auto: centered when it fits, scrollable from the first icon when it doesn't.
+            Equal columns keep the icons evenly spaced; on phones 3.5 fit, so one peeks at the edge. */}
         <div className="mx-auto flex w-max px-2 py-3 sm:gap-x-6">
           {apps.map(({ id, label, Icon }) => (
             <Link
               key={id}
               href={`/${id}`}
               aria-current={id === current ? "page" : undefined}
-              className="group flex min-w-12 flex-col items-center gap-1 sm:w-28"
+              className="group flex w-[min(7rem,calc((100vw-0.5rem)/3.5))] shrink-0 flex-col items-center gap-1"
             >
               <Icon className="h-9 w-auto transition-transform group-hover:-rotate-6 sm:h-11" />
               <span className="font-nav whitespace-nowrap px-1.5 pb-1 text-sm leading-snug decoration-blue decoration-[2.5px] underline-offset-[5px] group-aria-[current=page]:underline sm:text-base">
