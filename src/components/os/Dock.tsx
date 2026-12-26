@@ -58,7 +58,7 @@ export default function Dock({ current }: { current: AppId }) {
               className="group flex min-w-12 flex-col items-center gap-1 sm:w-28"
             >
               <Icon className="h-9 w-auto transition-transform group-hover:-rotate-6 sm:h-11" />
-              <span className="font-nav whitespace-nowrap rounded-md px-1.5 text-sm leading-snug sm:text-base group-aria-[current=page]:bg-blue group-aria-[current=page]:text-white">
+              <span className="font-nav whitespace-nowrap px-1.5 pb-1 text-sm leading-snug decoration-blue decoration-[2.5px] underline-offset-[5px] group-aria-[current=page]:underline sm:text-base">
                 {label}
               </span>
             </Link>
