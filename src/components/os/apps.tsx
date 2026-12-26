@@ -94,7 +94,7 @@ export const apps: App[] = [
         {/* TODO: point at the real RSVP form */}
         <a
           href="#"
-          className="sketch-border border-2 border-ink bg-sage px-6 py-1.5 uppercase tracking-[0.1em] hover:bg-blue hover:text-white"
+          className="border-2 border-ink bg-sage px-6 py-1.5 uppercase tracking-[0.1em] hover:bg-blue hover:text-white"
         >
           RSVP
         </a>

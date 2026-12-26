@@ -21,12 +21,11 @@ type Props = {
 
 const MENU_BAR = 48;
 const GAP = 8; // breathing room from the screen edges
-const SHADOW = 6; // the offset drop shadow sticks out right + bottom
 
 /** Top-left position that keeps a w×h window entirely inside the viewport. */
 function clampToViewport(x: number, y: number, w: number, h: number): Point {
-  const maxX = window.innerWidth - w - SHADOW - GAP;
-  const maxY = window.innerHeight - h - SHADOW - GAP;
+  const maxX = window.innerWidth - w - GAP;
+  const maxY = window.innerHeight - h - GAP;
   return {
     // if the window is wider/taller than the screen, pin it to the top-left
     x: Math.round(Math.max(GAP, Math.min(x, maxX))),
@@ -91,7 +90,7 @@ export default function Window({
       aria-labelledby={`${id}-title`}
       onPointerDown={onFocus}
       style={{ zIndex: z, width, ...(pos && { left: pos.x, top: pos.y }) }}
-      className={`sketch-border-soft absolute flex flex-col overflow-hidden border-2 border-ink bg-paper shadow-[5px_6px_0_0_var(--color-ink)] ${
+      className={`absolute flex flex-col overflow-hidden border-2 border-ink bg-paper ${
         pos
           ? "max-h-[calc(100svh-64px)]"
           : // centered; on phones, sit below the icon grid so icons stay tappable
@@ -110,7 +109,7 @@ export default function Window({
           type="button"
           onClick={onClose}
           aria-label={`Close ${title}`}
-          className="sketch-border grid size-6 shrink-0 place-items-center border-[1.5px] border-ink bg-paper hover:bg-blue hover:text-white"
+          className="grid size-6 shrink-0 place-items-center border-[1.5px] border-ink bg-paper hover:bg-blue hover:text-white"
         >
           <CloseScribble className="size-3.5" />
         </button>
@@ -130,21 +129,14 @@ export default function Window({
   );
 }
 
+// classic title-bar stripes: four thin horizontal lines
 function Squiggle({ visible }: { visible: boolean }) {
   return (
-    <svg
-      viewBox="0 0 120 12"
-      preserveAspectRatio="none"
+    <span
       aria-hidden="true"
-      className={`h-3 min-w-4 flex-1 ${visible ? "opacity-100" : "opacity-0"}`}
-    >
-      <path
-        d="M2 4 Q 8 1, 14 4 T 26 4 T 38 4 T 50 4 T 62 4 T 74 4 T 86 4 T 98 4 T 110 4 T 118 4 M2 9 Q 8 6, 14 9 T 26 9 T 38 9 T 50 9 T 62 9 T 74 9 T 86 9 T 98 9 T 110 9 T 118 9"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.2}
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
+      className={`h-[10px] min-w-4 flex-1 bg-[repeating-linear-gradient(to_bottom,var(--color-ink)_0_1px,transparent_1px_3px)] ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    />
   );
 }

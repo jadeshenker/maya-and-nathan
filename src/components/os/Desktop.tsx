@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import photo from "../../../public/maya-nathan.jpg";
+import photo from "../../../public/maya-nathan-beach.jpg";
 import { apps } from "./apps";
 import Window, { type Point } from "./Window";
 
@@ -102,14 +102,14 @@ export default function Desktop() {
           </text>
         </svg>
 
-        <div className="relative mt-4 aspect-[4/5] w-[min(72vw,calc((100svh-430px)*0.8))] sm:mt-6 sm:w-[min(40vw,40svh,460px)]">
+        <div className="relative mt-4 aspect-[4/3] w-[min(88vw,calc((100svh-430px)*1.333))] sm:mt-6 sm:w-[min(60vw,62svh,640px)]">
           <Image
             src={photo}
-            alt="Maya and Nathan smiling at each other through an oval garden trellis"
+            alt="Maya and Nathan taking a sunny selfie by the sea, with mountains behind them"
             fill
             preload
             placeholder="blur"
-            sizes="(min-width: 640px) 460px, 72vw"
+            sizes="(min-width: 640px) 640px, 88vw"
             className="object-cover"
           />
         </div>
