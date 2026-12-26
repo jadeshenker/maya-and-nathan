@@ -7,8 +7,15 @@ import { SquiggleUnderline } from "./icons";
 
 const FADE = 72; // px, widest the edge fade gets
 
-/** Icon row at the bottom of each page. Scrolls sideways when it doesn't fit. */
-export default function Dock({ current }: { current: AppId }) {
+/** Icon row at the bottom of the screen. Scrolls sideways when it doesn't fit. */
+export default function Dock({
+  current,
+  className = "",
+}: {
+  /** the page we're on; leave out on the home page */
+  current?: AppId;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -44,7 +51,7 @@ export default function Dock({ current }: { current: AppId }) {
   }, [current]);
 
   return (
-    <nav aria-label="Wedding info" className="shrink-0 border-t-2 border-ink bg-sage">
+    <nav aria-label="Wedding info" className={`shrink-0 border-t-2 border-ink bg-sage ${className}`}>
       <div
         ref={ref}
         className="overflow-x-auto overscroll-x-contain fade-edges [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

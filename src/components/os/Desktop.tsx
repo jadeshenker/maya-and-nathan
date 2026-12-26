@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import photo from "../../../public/maya-nathan-beach.jpg";
 import { apps } from "./apps";
+import Dock from "./Dock";
 import MenuBar from "./MenuBar";
 
 export default function Desktop() {
   return (
-    <div className="relative h-svh overflow-hidden">
+    <div className="relative flex h-svh flex-col overflow-hidden">
       <MenuBar home />
 
       {/* desktop picture — sits behind everything, centered */}
-      <figure className="pointer-events-none absolute inset-x-0 bottom-4 top-[240px] flex flex-col items-center justify-center sm:bottom-6 sm:top-12">
+      <figure className="pointer-events-none flex min-h-0 flex-1 flex-col items-center justify-center sm:absolute sm:inset-x-0 sm:bottom-6 sm:top-12">
         {/* names on a gentle arc (the menu bar already carries the h1) */}
         <svg
           viewBox="0 0 600 150"
@@ -25,7 +26,7 @@ export default function Desktop() {
           </text>
         </svg>
 
-        <div className="relative mt-4 aspect-[4/3] w-[min(88vw,calc((100svh-430px)*1.333))] sm:mt-6 sm:w-[min(60vw,62svh,640px)]">
+        <div className="relative mt-4 aspect-[4/3] w-[min(88vw,calc((100svh-340px)*1.333))] sm:mt-6 sm:w-[min(60vw,62svh,640px)]">
           <Image
             src={photo}
             alt="Maya and Nathan taking a sunny selfie by the sea, with mountains behind them"
@@ -42,24 +43,25 @@ export default function Desktop() {
         </figcaption>
       </figure>
 
-      {/* desktop icons — each opens its own page */}
+      {/* desktop icons — each opens its own page (phones get the dock instead) */}
       <nav
         aria-label="Wedding info"
-        className="grid grid-cols-3 gap-x-2 gap-y-4 p-4 sm:absolute sm:left-4 sm:top-16 sm:grid-cols-1 sm:gap-y-5 sm:p-0"
+        className="absolute left-4 top-16 hidden gap-y-5 sm:grid"
       >
         {apps.map(({ id, label, Icon }) => (
           <Link
             key={id}
             href={`/${id}`}
-            className="group flex w-full flex-col items-center gap-1 sm:w-24"
+            className="group flex w-24 flex-col items-center gap-1"
           >
-            <Icon className="h-12 w-auto transition-transform group-hover:-rotate-6 sm:h-14" />
+            <Icon className="h-14 w-auto transition-transform group-hover:-rotate-6" />
             <span className="font-nav rounded-md px-1.5 text-center text-base leading-snug group-active:bg-blue group-active:text-white">
               {label}
             </span>
           </Link>
         ))}
       </nav>
+      <Dock className="sm:hidden" />
     </div>
   );
 }
