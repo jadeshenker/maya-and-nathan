@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { apps, type AppId } from "./apps";
 
-const FADE = 28; // px, widest the edge fade gets
+const FADE = 72; // px, widest the edge fade gets
 
 /** Icon row at the bottom of each page. Scrolls sideways when it doesn't fit. */
 export default function Dock({ current }: { current: AppId }) {
@@ -27,8 +27,8 @@ export default function Dock({ current }: { current: AppId }) {
       if (!row) return;
       const left = Math.max(0, row.scrollLeft);
       const right = Math.max(0, row.scrollWidth - row.clientWidth - left);
-      row.style.setProperty("--fade-l", `${Math.min(FADE, left)}px`);
-      row.style.setProperty("--fade-r", `${Math.min(FADE, right)}px`);
+      row.style.setProperty("--fade-l", `${Math.min(FADE, left * 2.5)}px`);
+      row.style.setProperty("--fade-r", `${Math.min(FADE, right * 2.5)}px`);
     }
     updateFade();
     row.addEventListener("scroll", updateFade, { passive: true });
@@ -46,7 +46,7 @@ export default function Dock({ current }: { current: AppId }) {
     <nav aria-label="Wedding info" className="shrink-0 border-t-2 border-ink bg-sage">
       <div
         ref={ref}
-        className="overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,#000_var(--fade-l,0px),#000_calc(100%-var(--fade-r,0px)),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="overflow-x-auto overscroll-x-contain fade-edges [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {/* w-max + mx-auto: centered when it fits, scrollable from the first icon when it doesn't */}
         <div className="mx-auto flex w-max px-2 py-3 sm:gap-x-6">

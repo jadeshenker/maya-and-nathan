@@ -65,3 +65,25 @@ body::before {
 .sketch-border-soft {
   border-radius: 14px 5px 16px 4px / 4px 16px 5px 14px;
 }
+
+/*
+ * Softly fades the left/right edges; set --fade-l / --fade-r to the fade widths.
+ * The in-between stops ease the fade out so there's no visible line where it begins.
+ */
+.fade-edges {
+  --l: var(--fade-l, 0px);
+  --r: var(--fade-r, 0px);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 0.44) calc(var(--l) * 0.25),
+    rgb(0 0 0 / 0.75) calc(var(--l) * 0.5),
+    rgb(0 0 0 / 0.94) calc(var(--l) * 0.75),
+    #000 var(--l),
+    #000 calc(100% - var(--r)),
+    rgb(0 0 0 / 0.94) calc(100% - var(--r) * 0.75),
+    rgb(0 0 0 / 0.75) calc(100% - var(--r) * 0.5),
+    rgb(0 0 0 / 0.44) calc(100% - var(--r) * 0.25),
+    transparent
+  );
+}
