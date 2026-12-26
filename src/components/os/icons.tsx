@@ -82,3 +82,12 @@ export function CloseScribble(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+/** Little hand-drawn squiggle, for underlining the current page. */
+export function SquiggleUnderline(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} viewBox="0 0 48 9" strokeWidth={2.4} {...props}>
+      <path d="M2.4 5.4 C 4.6 2.2, 7.2 1.8, 9 4.4 C 10.8 7.2, 13.4 7.4, 15.4 4.6 C 17.4 1.8, 20 1.6, 21.9 4.3 C 23.8 7.1, 26.6 7.3, 28.5 4.5 C 30.3 1.9, 33 1.9, 34.8 4.5 C 36.6 7, 39.2 7.1, 41 4.7 C 42.4 2.9, 44 2.5, 45.6 3.4" />
+    </svg>
+  );
+}

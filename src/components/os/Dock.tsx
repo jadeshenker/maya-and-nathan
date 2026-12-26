@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { apps, type AppId } from "./apps";
+import { SquiggleUnderline } from "./icons";
 
 const FADE = 72; // px, widest the edge fade gets
 
@@ -59,9 +60,10 @@ export default function Dock({ current }: { current: AppId }) {
               className="group flex w-[min(7rem,calc((100vw-0.5rem)/3.5))] shrink-0 flex-col items-center gap-1"
             >
               <Icon className="h-9 w-auto transition-transform group-hover:-rotate-6 sm:h-11" />
-              <span className="font-nav whitespace-nowrap px-1.5 pb-1 text-sm leading-snug decoration-blue decoration-[2.5px] underline-offset-[5px] group-aria-[current=page]:underline sm:text-base">
+              <span className="font-nav whitespace-nowrap px-1.5 text-sm leading-snug sm:text-base">
                 {label}
               </span>
+              <SquiggleUnderline className="-mt-0.5 h-[9px] w-12 text-blue opacity-0 group-aria-[current=page]:opacity-100" />
             </Link>
           ))}
         </div>
