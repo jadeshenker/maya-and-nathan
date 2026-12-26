@@ -1,14 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
 import photo from "../../../public/maya-nathan-beach.jpg";
 import { apps } from "./apps";
 import Dock from "./Dock";
+import { AppLink, CloseTarget } from "./links";
 import MenuBar from "./MenuBar";
 
 export default function Desktop() {
   return (
     <div className="relative flex h-svh flex-col overflow-hidden">
-      <MenuBar home />
+      <MenuBar />
+      <CloseTarget />
 
       {/* desktop picture — sits behind everything, centered */}
       <figure className="pointer-events-none flex min-h-0 flex-1 flex-col items-center justify-center sm:absolute sm:inset-x-0 sm:bottom-6 sm:top-12">
@@ -49,16 +50,16 @@ export default function Desktop() {
         className="absolute left-4 top-16 hidden gap-y-5 sm:grid"
       >
         {apps.map(({ id, label, Icon }) => (
-          <Link
+          <AppLink
             key={id}
-            href={`/${id}`}
+            id={id}
             className="group flex w-24 flex-col items-center gap-1"
           >
             <Icon className="h-14 w-auto transition-transform group-hover:-rotate-6" />
             <span className="font-nav rounded-md px-1.5 text-center text-base leading-snug group-active:bg-blue group-active:text-white">
               {label}
             </span>
-          </Link>
+          </AppLink>
         ))}
       </nav>
       <Dock className="sm:hidden" />

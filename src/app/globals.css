@@ -29,6 +29,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 10000; /* stays above everything */
+  view-transition-name: grain;
   opacity: 0.18;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.01 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -86,4 +87,130 @@ body::before {
     rgb(0 0 0 / 0.44) calc(100% - var(--r) * 0.25),
     transparent
   );
+}
+
+/*
+ * Page transitions. Which one plays is decided by the link (see components/os/motion.ts);
+ * browsers without support, and the back button, just switch pages.
+ */
+::view-transition {
+  pointer-events: none; /* don't swallow taps mid-animation */
+}
+
+/* The menu bar, dock and paper grain hold still while the window moves. */
+::view-transition-group(menu-bar),
+::view-transition-group(dock),
+::view-transition-group(grain),
+::view-transition-new(menu-bar),
+::view-transition-new(dock),
+::view-transition-new(grain) {
+  animation: none;
+}
+::view-transition-old(menu-bar),
+::view-transition-old(grain),
+::view-transition-old(dock):not(:only-child) {
+  display: none;
+}
+::view-transition-group(.desktop) {
+  z-index: 1;
+}
+::view-transition-old(.desktop),
+::view-transition-new(.desktop) {
+  animation: none;
+}
+::view-transition-group(.window-open),
+::view-transition-group(.window-close),
+::view-transition-group(.window-next),
+::view-transition-group(.window-prev) {
+  z-index: 2;
+}
+::view-transition-group(dock) {
+  z-index: 3;
+}
+::view-transition-group(menu-bar) {
+  z-index: 4;
+}
+::view-transition-group(grain) {
+  z-index: 5;
+}
+
+/* Bigger screens only have the dock on the pages, so there it slides in and out. */
+::view-transition-new(dock):only-child {
+  animation: dock-hide 400ms cubic-bezier(0.4, 0.1, 0.15, 1) both reverse;
+}
+::view-transition-old(dock):only-child {
+  animation: dock-hide 220ms ease-in both;
+}
+@keyframes dock-hide {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Open out of / close into the icon at --window-x, --window-y. */
+::view-transition-new(.window-open),
+::view-transition-old(.window-close) {
+  transform-origin: var(--window-x, 50%) var(--window-y, 50%);
+  outline: 3px solid var(--color-ink);
+}
+::view-transition-new(.window-open) {
+  animation: window-grow 400ms cubic-bezier(0.4, 0.1, 0.15, 1) both;
+}
+::view-transition-old(.window-close) {
+  animation: window-shrink 300ms cubic-bezier(0.5, 0.1, 0.6, 0.8) both;
+}
+@keyframes window-grow {
+  from {
+    transform: scale(0.04);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes window-shrink {
+  75% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.04);
+    opacity: 0;
+  }
+}
+
+/* Slide between pages like cards in a row. */
+::view-transition-new(.window-next),
+::view-transition-old(.window-prev) {
+  --slide: 100%;
+}
+::view-transition-old(.window-next),
+::view-transition-new(.window-prev) {
+  --slide: -100%;
+}
+::view-transition-new(.window-next),
+::view-transition-new(.window-prev) {
+  animation: slide-in 360ms cubic-bezier(0.4, 0.1, 0.2, 1) both;
+}
+::view-transition-old(.window-next),
+::view-transition-old(.window-prev) {
+  animation: slide-out 360ms cubic-bezier(0.4, 0.1, 0.2, 1) both;
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--slide));
+  }
+}
+@keyframes slide-out {
+  to {
+    transform: translateX(var(--slide));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
