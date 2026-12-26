@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { apps, type AppId } from "./apps";
+import Dock from "./Dock";
 import { CloseScribble } from "./icons";
 import MenuBar from "./MenuBar";
 
@@ -39,25 +40,7 @@ export default function AppPage({ id }: { id: AppId }) {
         <div className="font-nav space-y-4 text-balance text-2xl sm:text-3xl">{body}</div>
       </main>
 
-      {/* dock */}
-      <nav
-        aria-label="Wedding info"
-        className="grid shrink-0 grid-cols-5 gap-x-1 border-t-2 border-ink bg-sage px-2 py-3 sm:flex sm:justify-center sm:gap-x-6"
-      >
-        {apps.map((app) => (
-          <Link
-            key={app.id}
-            href={`/${app.id}`}
-            aria-current={app.id === id ? "page" : undefined}
-            className="group flex flex-col items-center gap-1 sm:w-28"
-          >
-            <app.Icon className="h-9 w-auto transition-transform group-hover:-rotate-6 sm:h-11" />
-            <span className="font-nav rounded-md px-1.5 text-center text-sm leading-tight group-aria-[current=page]:bg-blue group-aria-[current=page]:text-white sm:text-base sm:leading-snug">
-              {app.label}
-            </span>
-          </Link>
-        ))}
-      </nav>
+      <Dock current={id} />
     </div>
   );
 }
